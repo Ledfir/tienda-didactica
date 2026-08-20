@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 font-display text-white font-semibold tracking-wide shadow-sm transition hover:bg-brand-dark active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 font-display font-semibold text-ink transition hover:bg-ink hover:text-white active:scale-[0.98];
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-inkSoft/30 bg-white px-4 py-2.5 text-ink placeholder:text-inkSoft/60 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .card {
+    @apply rounded-2xl border border-inkSoft/10 bg-white shadow-[0_2px_10px_rgba(30,42,56,0.06)];
+  }
+  .badge-nivel {
+    @apply inline-flex items-center rounded-sticker px-3 py-1 text-xs font-display font-bold uppercase tracking-wide text-white;
+  }
+}
+
+/* borde tipo "recorte de tijeras" para separar secciones */
+.scissor-edge {
+  position: relative;
+}
+.scissor-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #F4F6F2 0,
+    #F4F6F2 7px,
+    transparent 7px,
+    transparent 14px
+  );
+}
